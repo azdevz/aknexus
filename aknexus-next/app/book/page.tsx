@@ -43,18 +43,18 @@ export default function BookPage() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(201,168,76,0.3)] bg-[rgba(201,168,76,0.08)] mb-6">
               <span className="text-xs uppercase tracking-widest font-semibold text-[#f5d88a]">
-                Direct Discovery Session
+                Fit Call
               </span>
             </div>
             <h1
               style={{ fontFamily: "var(--font-display)" }}
               className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-white"
             >
-              Book a <span className="gold-text">20-minute strategy call.</span>
+              Book a <span className="gold-text">20-minute fit call.</span>
             </h1>
             <p className="text-base sm:text-lg text-white/75 leading-relaxed">
-              We&apos;ll walk through your current inquiry flow, speed-to-lead bottlenecks, and tell you
-              honestly whether we&apos;re a fit. No sales pressure.
+              We&apos;ll talk through your workload, current bottlenecks, tools, and timezone, and tell you
+              honestly whether a monthly plan is the right fit. No sales pressure.
             </p>
           </div>
 
@@ -69,22 +69,22 @@ export default function BookPage() {
                 <li className="flex items-start gap-2.5">
                   <Clock size={16} className="text-[#f5d88a] flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>20 Focused Minutes: </strong>Zero fluff. Dedicated analysis of your
-                    client intake bottlenecks.
+                    <strong>20 Focused Minutes: </strong>What is taking up your time and what needs
+                    to get done first.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-[#f5d88a] flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Speed-to-Lead Audit: </strong>Review of after-hours leaks, missed
-                    calls, and conversion friction.
+                    <strong>Fit Check: </strong>Which service areas matter, the tools you use, and
+                    the timezone overlap you need.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <ShieldCheck size={16} className="text-[#f5d88a] flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Clear Roadmap: </strong>Direct recommendation on which plan matches
-                    your firm&apos;s capacity.
+                    <strong>Clear Recommendation: </strong>The weekly capacity that fits, or a
+                    one-off project quote if that suits you better.
                   </span>
                 </li>
               </ul>

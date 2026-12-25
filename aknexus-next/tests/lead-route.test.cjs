@@ -139,3 +139,34 @@ test('consulting form validates input and reports the email delivery result', as
     assert.equal((await POST(request({ ...body, email: 'invalid' }))).status, 400);
   }
 });
+
+test('retainer enquiry validates the brief fields and emails the full details', async () => {
+  const retainer = load('data/retainer.ts');
+  const body = {
+    name: 'Test Founder', email: 'founder@example.com', company: 'example.com', companyType: 'Startup',
+    location: 'Canada, EST', services: ['Business Operations', 'SEO, AEO & GEO'], weeklyHours: '20–40',
+    plan: 'Full-time (40 hrs/week)', tools: 'ClickUp', timeframe: 'Within a month', details: 'Need ops help',
+  };
+  for (const status of [202, 500]) {
+    let sent = 0;
+    const mail = load('lib/submission-email.ts', null, {
+      process: { env: { SENDGRID_API_KEY: 'test' } }, AbortSignal,
+      fetch: async (_, init) => {
+        sent++;
+        const text = JSON.parse(init.body).content[0].value;
+        assert.ok(text.includes('Business Operations, SEO, AEO & GEO'));
+        assert.ok(text.includes('Estimated weekly hours: 20–40'));
+        assert.ok(text.includes('Need ops help'));
+        return new Response(null, { status });
+      },
+    });
+    const { POST } = load('app/api/enquiry/route.ts',
+      name => name === 'zod' ? require('zod') : name === '@/data/retainer' ? retainer : mail, { Response });
+    assert.equal((await POST(request(body))).status, status === 202 ? 200 : 502);
+    assert.equal(sent, 1);
+    for (const bad of [{ ...body, services: [] }, { ...body, services: ['Blockchain'] }, { ...body, weeklyHours: '500' }, { ...body, details: '' }, { ...body, email: 'x' }]) {
+      assert.equal((await POST(request(bad))).status, 400);
+    }
+    assert.equal(sent, 1);
+  }
+});

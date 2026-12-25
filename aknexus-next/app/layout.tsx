@@ -21,11 +21,11 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aknexus.co"),
-  title: "AK Nexus | Websites, Automation & Marketing for UAE Businesses",
+  title: "AK Nexus | Your Right-Hand Team for Getting the Work Done",
   description:
-    "Websites, enquiry automation, local SEO and ads for UAE service businesses. Plans from AED 2,500 per month. You own your website, accounts and data.",
+    "Flexible monthly execution support for founders, small businesses and agencies: websites, project management, operations, marketing, SEO and customer success. Plans from $1,699/month.",
   keywords:
-    "UAE business marketing, website development UAE, enquiry automation, local SEO UAE, service business marketing",
+    "fractional operations support, project management retainer, website support retainer, outsourced execution partner, small business operations, agency white-label delivery",
   authors: [{ name: "AK Nexus" }],
   icons: {
     icon: [
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     shortcut: "/logo-square.png",
   },
   openGraph: {
-    title: "AK Nexus | Websites, Automation & Marketing for UAE Businesses",
+    title: "AK Nexus | Your Right-Hand Team for Getting the Work Done",
     description:
-      "Websites, enquiry automation, local SEO and ads for UAE service businesses. Plans from AED 2,500 per month. You own your website, accounts and data.",
+      "Flexible monthly execution support for founders, small businesses and agencies: websites, project management, operations, marketing, SEO and customer success. Plans from $1,699/month.",
     url: "https://aknexus.co",
     siteName: "AK Nexus",
     type: "website",
@@ -47,6 +47,20 @@ export const metadata: Metadata = {
   },
 };
 
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "AK Nexus",
+  url: "https://aknexus.co",
+  logo: "https://aknexus.co/logo-512.png",
+  email: "hello@mail.aknexus.co",
+  description:
+    "Flexible monthly execution support for founders, small businesses and agencies across websites, project management, business operations, marketing, SEO and customer success.",
+  founder: { "@type": "Person", name: "Ayaz Chishti" },
+  areaServed: ["US", "CA", "AU", "DE", "AE"],
+  priceRange: "$1,699–$7,799+ per month",
+};
 
 const GA_ID = "AW-XXXXXXXXXX"; // TODO: Replace with your actual Google Ads ID
 
@@ -72,6 +86,10 @@ export default function RootLayout({
           `}
         </Script>
 
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />

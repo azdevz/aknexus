@@ -1,5 +1,5 @@
 "use client";
-import { UAE_SECTORS } from "@/data/uae-sectors";
+import { SERVICE_PILLARS } from "@/data/retainer";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -41,13 +41,13 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-sm">
-              Websites, speed-to-lead intake automation, and full-funnel marketing for small law firms, dental clinics, real estate teams, and appointment-driven practices.
+              Your right-hand team for getting the work done. Flexible monthly support across websites, project delivery, operations, marketing, SEO, and customer success for founders and small teams.
             </p>
             <Link
-              href="/free-audit"
+              href="/book"
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#f5d88a] hover:underline"
             >
-              Get Free Website & Intake Audit <ArrowUpRight size={14} />
+              Book a 20-Minute Fit Call <ArrowUpRight size={14} />
             </Link>
           </div>
 
@@ -57,13 +57,13 @@ export default function Footer() {
               style={{ fontFamily: "var(--font-display)" }}
               className="text-white font-bold text-sm uppercase tracking-wider mb-4"
             >
-              Industries
+              Services
             </h4>
             <ul className="space-y-2.5 text-sm list-none p-0 m-0">
-              {UAE_SECTORS.map((sector) => (
-                <li key={sector.slug}>
-                  <Link href={`/industries/${sector.slug}`} className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
-                    {sector.name}
+              {SERVICE_PILLARS.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
+                    {service.title}
                   </Link>
                 </li>
               ))}
@@ -76,54 +76,41 @@ export default function Footer() {
               style={{ fontFamily: "var(--font-display)" }}
               className="text-white font-bold text-sm uppercase tracking-wider mb-4"
             >
-              Platform
+              Company
             </h4>
             <ul className="space-y-2.5 text-sm list-none p-0 m-0">
               <li>
-                <Link
-                  href="/plans"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
-                  Plans & Pricing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/how-it-works"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
+                <Link href="/how-it-works" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/about"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
-                  About Us
+                <Link href="/work" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
+                  Our Work
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/consulting"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
-                  Enterprise Consulting
+                <Link href="/pricing" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
+                  Pricing
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/privacy-policy"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
+                <Link href="/about" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/terms-of-service"
-                  className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline"
-                >
+                <Link href="/terms-of-service" className="text-white/70 hover:text-[#f5d88a] transition-colors no-underline">
                   Terms of Service
                 </Link>
               </li>
@@ -186,7 +173,7 @@ export default function Footer() {
         {/* Legal Disclaimer & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/50">
           <p className="max-w-2xl leading-relaxed m-0">
-            AK Nexus provides marketing and technology services and is not a law firm. We do not provide legal advice and cannot guarantee case outcomes, rankings, or lead volume.
+            AK Nexus provides remote execution, operations, and technology services. We do not guarantee search rankings, leads, or revenue. AK NEXUS LLC (USA) · AK NEXUS FZ LLC (UAE).
           </p>
           <div className="flex-shrink-0">
             © {new Date().getFullYear()} AK Nexus. All rights reserved.
