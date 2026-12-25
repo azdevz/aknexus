@@ -14,11 +14,11 @@ export default function StickyMobileCTA() {
       }}
     >
       <Link
-        href="/free-audit"
+        href="/book"
         className="btn-gold w-full text-center flex items-center justify-center gap-2 py-3 text-sm font-semibold rounded-xl"
         style={{ textDecoration: "none" }}
       >
-        <span>Get Free Audit</span>
+        <span>Book a 20-Minute Fit Call</span>
         <ArrowRight size={16} />
       </Link>
     </div>
