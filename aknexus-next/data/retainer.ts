@@ -316,16 +316,6 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    slug: "ai4privacy",
-    name: "AI4Privacy",
-    industry: "AI data & privacy platform",
-    challenge: "Coordinate product development, marketing, inbound sales, and content workflows against business objectives.",
-    role: "Project and operations management, delivery coordination, marketing and inbound-sales support, roadmap tracking.",
-    services: ["Project & Program Management", "Business Operations", "Marketing & Growth Operations"],
-    result: "Cross-functional workstreams run from one roadmap and one delivery rhythm.",
-    tags: ["Project & Program Management", "Business Operations", "Marketing & SEO"],
-  },
-  {
     slug: "qleadspro",
     name: "QLeadsPro",
     industry: "Lead management for sales teams",
