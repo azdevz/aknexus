@@ -42,6 +42,7 @@ import {
   Eyebrow,
 } from "@/components/retainer/ui";
 import FaqAccordion from "@/components/retainer/FaqAccordion";
+import Device from "@/components/device/Device";
 
 export const metadata: Metadata = {
   title: "AK Nexus | Flexible Monthly Execution Support for Founders & Small Teams",
@@ -186,7 +187,21 @@ export default function HomePage() {
       {/* FEATURED WORK */}
       <section className="py-24 border-b border-white/10">
         <div className="wrap max-w-6xl mx-auto">
-          <SectionHeader eyebrow="Featured Work" title="Practical work across digital delivery, operations, and growth." />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+            <div className="text-center lg:text-left">
+              <Eyebrow>Featured Work</Eyebrow>
+              <h2 style={{ fontFamily: "var(--font-display)" }} className="text-3xl sm:text-4xl font-bold mt-2 text-white">
+                Practical work across digital delivery, operations, and growth.
+              </h2>
+              <p className="text-white/65 text-base mt-4 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Websites and digital products built to work on every screen — from the first conversation to a live,
+                tracked delivery.
+              </p>
+            </div>
+            <div className="w-full max-w-[440px] mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+              <Device />
+            </div>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {CASE_STUDIES.map((c) => (
               <CaseStudyCard key={c.slug} study={c} />
